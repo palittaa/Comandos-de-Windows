@@ -1,0 +1,92 @@
+{
+ "cmds": [
+  {
+   "cmd": "dir",
+   "desc": "Muestra el contenido de una carpeta."
+  },
+  {
+   "cmd": "cd [carpeta]",
+   "desc": "Nos sirve para navegar a otra carpeta."
+  },
+  {
+   "cmd": "md [nombre]",
+   "desc": "Crear una carpeta."
+  },
+  {
+   "cmd": "cd ..",
+   "desc": "Retroceder una carpeta."
+  },
+  {
+   "cmd": "cls",
+   "desc": "Limpiar pantalla."
+  },
+  {
+   "cmd": "echo",
+   "desc": "Muestra por pantalla un texto."
+  },
+  {
+   "cmd": "doskey /macros",
+   "desc": "Nos muestra los atajos que hemos configurado."
+  },
+  {
+   "cmd": "doskey [atajo]=[comando]",
+   "desc": "Guardar un atajo."
+  },
+  {
+   "cmd": "ipconfig",
+   "desc": "Permite ver la configuración IP del sistema."
+  },
+  {
+   "cmd": "echo [texto] >> [fichero]",
+   "desc": "Crea un fichero y muestra un texto que hemos escrito."
+  },
+  {
+   "cmd": "title [nombre]",
+   "desc": "Edita el nombre de la pestaña del símbolo del sistema."
+  },
+  {
+   "cmd": "color [número]",
+   "desc": "Cambia el color del cmd."
+  },
+  {
+   "cmd": "help [comando]",
+   "desc": "Muestra una ayuda sobre el comando escrito."
+  },
+  {
+   "cmd": "date/time",
+   "desc": "Muestra la fecha u hora y nos permite cambiarla."
+  },
+  {
+   "cmd": "date /t",
+   "desc": "Nos muestra la fecha."
+  },
+  {
+   "cmd": "time /t",
+   "desc": "Nos muestra la hora."
+  },
+  {
+   "cmd": "rmdir [nombre]",
+   "desc": "Borrar carpeta."
+  }
+ ],
+ "redirs": [
+  {
+   "sym": ">",
+   "def": "Crea el fichero y, si ya existe, lo sobrescribe."
+  },
+  {
+   "sym": ">>",
+   "def": "Lo que ya estaba se deja y lo añade en la línea siguiente."
+  }
+ ],
+ "atajos": [
+  {
+   "key": "F7 o ↑",
+   "desc": "Historial de comandos."
+  },
+  {
+   "key": "ip (creado)",
+   "desc": "ipconfig"
+  }
+ ]
+}

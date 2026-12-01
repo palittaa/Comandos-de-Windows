@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comandos de Windows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=JetBrains+Mono&family=Pixelify+Sans&display=swap">
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--tx:#1e1b2e;--mu:#6b6783;--ac:#7c5cff;--ac2:#ff6fae;--bd:#e4e0f2;--code:#f0ecff;--term:#14121f;--ok:#22a06b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121f;--card:#1e1b2e;--tx:#ece9fa;--mu:#9a96b5;--bd:#2f2b45;--code:#2a2545;--term:#0c0b14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14121f;--card:#1e1b2e;--tx:#ece9fa;--mu:#9a96b5;--bd:#2f2b45;--code:#2a2545;--term:#0c0b14;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ff,system-ui,-apple-system,"Segoe UI",sans-serif);line-height:1.5;transition:background-color .3s}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:var(--r,20px);padding:26px;margin-bottom:20px}
+header h1{margin:0 0 4px;font-size:1.8rem}
+header p{margin:0;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px}
+input,textarea,button{font:inherit}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+textarea{resize:vertical;min-height:70px}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:10px}
+button:hover{border-color:var(--ac)}
+.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.dng{color:#e5484d}
+h2{margin:28px 0 8px;font-size:1.2rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:calc(var(--r,20px)*.8)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:12px;border-bottom:1px solid var(--bd)}
+td{padding:12px;border-bottom:1px solid var(--bd);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+.n{color:var(--mu);width:34px}
+code,.k{background:var(--code);color:var(--ac);padding:2px 8px;border-radius:6px;font-family:Consolas,"Courier New",monospace;font-size:.92rem;white-space:nowrap}
+.ph{color:var(--ac2);font-weight:600}
+.thumb{width:130px;max-height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);cursor:zoom-in}
+.acts{white-space:nowrap}
+.acts button{padding:5px 9px;font-size:.85rem}
+.empty{padding:28px;text-align:center;color:var(--mu)}
+dialog{border:0;max-height:92vh;border-radius:calc(var(--r,20px)*.9);padding:0;width:min(520px,94vw);background:var(--card);color:var(--tx);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog form,dialog .in{padding:22px;display:grid;gap:12px}
+dialog h3{margin:0}
+label{font-size:.82rem;color:var(--mu);display:grid;gap:4px}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#prev{max-width:100%;max-height:180px;border-radius:10px;border:1px solid var(--bd);display:none}
+#lb img{max-width:100%;display:block}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--term);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}
+#toast.on{opacity:1}
+.hint{font-size:.8rem;color:var(--mu)}
+input[type=color]{padding:2px;height:40px;cursor:pointer}
+input[type=checkbox]{width:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cf{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.3}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 id="ht">⌨️ Comandos de Windows</h1><p>Mi chuleta de CMD: añade, edita y borra comandos, con capturas.</p></header>
+
+<div class="bar">
+<input type="search" id="q" placeholder="Buscar comando o descripción…">
+<button class="pri" data-act="addc">＋ Nuevo comando</button>
+<button data-act="bk">💾 Copia de seguridad</button>
+<button data-act="pal">🎨 Tema</button><button data-act="th">🌓</button>
+</div>
+
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Comando</th><th>Descripción</th><th>Captura</th><th></th></tr></thead>
+<tbody id="tc"></tbody></table></div>
+
+<h2>Redirectores</h2>
+<div class="bar" style="margin-top:0"><button class="pri" data-act="addr">＋ Nuevo redirector</button></div>
+<div class="tw"><table style="min-width:480px"><thead><tr><th>Redirector</th><th>Definición</th><th></th></tr></thead><tbody id="tr"></tbody></table></div>
+
+<h2>Atajos</h2>
+<div class="bar" style="margin-top:0"><button class="pri" data-act="adda">＋ Nuevo atajo</button></div>
+<div class="tw"><table style="min-width:480px">
+<thead><tr><th>Atajo</th><th>Descripción</th><th></th></tr></thead>
+<tbody id="ta"></tbody></table></div>
+</div>
+
+<dialog id="dc"><form method="dialog" id="fc">
+<h3 id="tc2">Comando</h3>
+<label>Comando <span class="hint">(lo que deba escribir el usuario va entre [corchetes], ej: cd [carpeta])</span><input id="f_cmd" required placeholder="cd [carpeta]"></label>
+<label>Descripción<textarea id="f_desc"></textarea></label>
+<label>Captura de pantalla<input type="file" id="f_img" accept="image/*"></label>
+<div class="hint">También puedes pegar una imagen con Ctrl+V.</div>
+<img id="prev" alt="Vista previa">
+<div class="row"><button type="button" id="rmimg" class="dng">Quitar imagen</button><button type="button" data-act="close">Cancelar</button><button class="pri" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="da"><form method="dialog" id="fa">
+<h3>Atajo</h3>
+<label>Atajo<input id="a_key" required placeholder="F7"></label>
+<label>Descripción<textarea id="a_desc"></textarea></label>
+<div class="row"><button type="button" data-act="close">Cancelar</button><button class="pri">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dr"><form method="dialog" id="fr">
+<h3>Redirector</h3>
+<label>Símbolo<input id="r_sym" required placeholder=">>"></label>
+<label>Definición<textarea id="r_def"></textarea></label>
+<div class="row"><button type="button" data-act="close">Cancelar</button><button class="pri">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dt"><div class="in">
+<h3>🎨 Personalizar</h3>
+<div id="pre" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div class="g2"><label>Color 1<input type="color" id="t_ac"></label><label>Color 2<input type="color" id="t_ac2"></label></div>
+<div class="g2"><label>Modo<select id="t_mode"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+<label>Fuente<select id="t_font"><option value="sys">Normal</option><option value="redond">Redondita</option><option value="mono">Hacker</option><option value="pixel">Pixel</option></select></label></div>
+<label>Fondo<select id="t_bg"><option value="none">Liso</option><option value="dots">Puntitos</option><option value="grid">Cuadrícula</option></select></label>
+<label>Redondeo de esquinas<input type="range" id="t_r" min="0" max="32"></label>
+<div class="g2"><label>Emoji del banner<input id="t_emo" maxlength="4"></label><label>Título<input id="t_title"></label></div>
+<label style="grid-auto-flow:column;justify-content:start;align-items:center;gap:8px"><input type="checkbox" id="t_cf"> Confeti al guardar 🎉</label>
+<div class="row"><button data-act="rnd">🎲 Sorpresa</button><button class="dng" data-act="rst">Restablecer</button><button class="pri" data-act="close">Listo</button></div>
+</div></dialog>
+
+<dialog id="db"><div class="in">
+<h3>Copia de seguridad</h3>
+<div class="hint">Copia este texto y guárdalo donde quieras. Para restaurar, pega uno y pulsa Restaurar.</div>
+<textarea id="bt" style="min-height:160px;font-family:monospace;font-size:.8rem"></textarea>
+<div class="row"><button data-act="cp">Copiar</button><button data-act="rs">Restaurar</button><button data-act="close">Cerrar</button></div>
+</div></dialog>
+
+<dialog id="lb" style="width:min(900px,96vw)"><div class="in"><img id="lbi" alt="Captura"><div class="row"><button data-act="close">Cerrar</button></div></div></dialog>
+<div id="toast"></div>
+
+<script>
+const KEY='comandos-windows-v1';
+const seed={cmds:[
+{cmd:'dir',desc:'Muestra el contenido de una carpeta.'},
+{cmd:'cd [carpeta]',desc:'Nos sirve para navegar a otra carpeta.'},
+{cmd:'md [nombre]',desc:'Crear una carpeta.'},
+{cmd:'cd ..',desc:'Retroceder una carpeta.'},
+{cmd:'cls',desc:'Limpiar pantalla.'},
+{cmd:'echo',desc:'Muestra por pantalla un texto.'},
+{cmd:'doskey /macros',desc:'Nos muestra los atajos que hemos configurado.'},
+{cmd:'doskey [atajo]=[comando]',desc:'Guardar un atajo.'},
+{cmd:'ipconfig',desc:'Permite ver la configuración IP del sistema.'},
+{cmd:'echo [texto] >> [fichero]',desc:'Crea un fichero y muestra un texto que hemos escrito.'},
+{cmd:'title [nombre]',desc:'Edita el nombre de la pestaña del símbolo del sistema.'},
+{cmd:'color [número]',desc:'Cambia el color del cmd.'},
+{cmd:'help [comando]',desc:'Muestra una ayuda sobre el comando escrito.'},
+{cmd:'date/time',desc:'Muestra la fecha u hora y nos permite cambiarla.'},
+{cmd:'date /t',desc:'Nos muestra la fecha.'},
+{cmd:'time /t',desc:'Nos muestra la hora.'},
+{cmd:'rmdir [nombre]',desc:'Borrar carpeta.'}],
+redirs:[{sym:'>',def:'Crea el fichero y, si ya existe, lo sobrescribe.'},{sym:'>>',def:'Lo que ya estaba se deja y lo añade en la línea siguiente.'}],
+atajos:[{key:'F7 o ↑',desc:'Historial de comandos.'},{key:'ip (creado)',desc:'ipconfig'}]};
+let S;
+try{const s=localStorage.getItem(KEY);S=s?JSON.parse(s):null}catch(e){S=null}
+if(!S)S=JSON.parse(JSON.stringify(seed));
+if(!S.redirs){S.redirs=JSON.parse(JSON.stringify(seed.redirs));const m={'cd carpeta':'cd [carpeta]','md nombre':'md [nombre]','doskey atajo=comando':'doskey [atajo]=[comando]','echo texto >> fich':'echo [texto] >> [fichero]','title nombre':'title [nombre]','color num':'color [número]','help comando':'help [comando]','rmdir nombre':'rmdir [nombre]'};S.cmds.forEach(c=>{delete c.redir;delete c.def;if(m[c.cmd])c.cmd=m[c.cmd]})}
+const hl=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar (¿demasiadas imágenes?)')}}
+function toast(t){const e=$('toast');if(/✓/.test(t))boom();e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function render(){
+ $('tr').innerHTML=S.redirs.length?S.redirs.map((r,i)=>`<tr><td><code>${esc(r.sym)}</code></td><td>${esc(r.def)}</td><td class="acts"><button data-act="editr" data-i="${i}">✏️</button> <button class="dng" data-act="delr" data-i="${i}">🗑️</button></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Sin redirectores.</td></tr>';
+ const q=$('q').value.toLowerCase();
+ const rows=S.cmds.map((c,i)=>({c,i})).filter(({c})=>!q||(c.cmd+' '+c.desc+' '+(c.def||'')).toLowerCase().includes(q));
+ $('tc').innerHTML=rows.length?rows.map(({c,i})=>`<tr><td class="n">${i+1}</td><td><code>${hl(c.cmd)}</code></td><td>${esc(c.desc)}</td><td>${c.img?`<img class="thumb" src="${c.img}" data-act="zoom" data-i="${i}" alt="Captura de ${esc(c.cmd)}">`:''}</td><td class="acts"><button data-act="editc" data-i="${i}">✏️</button> <button class="dng" data-act="delc" data-i="${i}">🗑️</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Nada por aquí. Pulsa «Nuevo comando».</td></tr>';
+ $('ta').innerHTML=S.atajos.length?S.atajos.map((a,i)=>`<tr><td><span class="k">${esc(a.key)}</span></td><td>${esc(a.desc)}</td><td class="acts"><button data-act="edita" data-i="${i}">✏️</button> <button class="dng" data-act="dela" data-i="${i}">🗑️</button></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Sin atajos todavía.</td></tr>';
+}
+let ci=-1,ai=-1,ri=-1,img='';
+function setImg(d){img=d||'';const p=$('prev');p.src=img;p.style.display=img?'block':'none'}
+function resize(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};im.src=fr.result};fr.readAsDataURL(file)})}
+$('f_img').onchange=async e=>{const f=e.target.files[0];if(f)setImg(await resize(f))};
+$('rmimg').onclick=()=>{setImg('');$('f_img').value=''};
+document.addEventListener('paste',async e=>{if(!$('dc').open)return;const it=[...e.clipboardData.items].find(i=>i.type.startsWith('image/'));if(it){setImg(await resize(it.getAsFile()));toast('Imagen pegada')}});
+function openC(i){ci=i;const c=i>=0?S.cmds[i]:{};$('tc2').textContent=i>=0?'Editar comando':'Nuevo comando';$('f_cmd').value=c.cmd||'';$('f_desc').value=c.desc||'';$('f_img').value='';setImg(c.img);$('dc').showModal()}
+function openA(i){ai=i;const a=i>=0?S.atajos[i]:{};$('a_key').value=a.key||'';$('a_desc').value=a.desc||'';$('da').showModal()}
+function openR(i){ri=i;const r=i>=0?S.redirs[i]:{};$('r_sym').value=r.sym||'';$('r_def').value=r.def||'';$('dr').showModal()}
+$('fr').onsubmit=()=>{const o={sym:$('r_sym').value.trim(),def:$('r_def').value.trim()};if(ri>=0)S.redirs[ri]=o;else S.redirs.push(o);save();render();toast('Guardado ✓')};
+$('fc').onsubmit=e=>{if(e.submitter&&e.submitter.value!=='ok')return;const o={cmd:$('f_cmd').value.trim(),desc:$('f_desc').value.trim(),img};if(ci>=0)S.cmds[ci]=o;else S.cmds.push(o);save();render();toast('Guardado ✓')};
+$('fa').onsubmit=()=>{const o={key:$('a_key').value.trim(),desc:$('a_desc').value.trim()};if(ai>=0)S.atajos[ai]=o;else S.atajos.push(o);save();render();toast('Guardado ✓')};
+$('q').oninput=render;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+ if(a==='addc')openC(-1);else if(a==='editc')openC(i);
+ else if(a==='delc'){if(confirm('¿Borrar este comando?')){S.cmds.splice(i,1);save();render()}}
+ else if(a==='adda')openA(-1);else if(a==='edita')openA(i);
+ else if(a==='dela'){if(confirm('¿Borrar este atajo?')){S.atajos.splice(i,1);save();render()}}
+ else if(a==='close')b.closest('dialog').close();
+ else if(a==='addr')openR(-1);else if(a==='editr')openR(i);
+ else if(a==='delr'){if(confirm('¿Borrar este redirector?')){S.redirs.splice(i,1);save();render()}}
+ else if(a==='zoom'){$('lbi').src=S.cmds[i].img;$('lb').showModal()}
+ else if(a==='bk'){$('bt').value=JSON.stringify(S);$('db').showModal()}
+ else if(a==='cp'){$('bt').select();try{document.execCommand('copy');toast('Copiado ✓')}catch(x){}}
+ else if(a==='rs'){try{const d=JSON.parse($('bt').value);if(!d.cmds||!d.atajos)throw 0;S=d;save();render();$('db').close();toast('Restaurado ✓')}catch(x){toast('Texto no válido')}}
+ else if(a==='th'){T.mode=isDark()?'light':'dark';saveT();applyT()}
+ else if(a==='pal'){syncT();$('dt').showModal()}
+ else if(a==='pre'){const p=PRE[i];Object.assign(T,{ac:p.ac,ac2:p.ac2,bgl:p.bgl,bgd:p.bgd,v:p.v||{},font:p.font||'sys',mode:p.mode||'auto'});saveT();applyT();syncT()}
+ else if(a==='rnd'){const h=Math.random()*360,F=Object.keys(FONTS),B=['none','dots','grid'];Object.assign(T,{ac:hx(h,80,58),ac2:hx(h+45,85,62),bgl:hx(h,70,97),bgd:hx(h,35,10),v:{},font:F[Math.floor(Math.random()*F.length)],bg:B[Math.floor(Math.random()*3)],r:Math.floor(Math.random()*33)});saveT();applyT();syncT();boom(true)}
+ else if(a==='rst'){T=Object.assign({},DEF);saveT();applyT();syncT()}
+});
+const TK='comandos-tema-v1';
+const FONTS={sys:'system-ui,-apple-system,"Segoe UI",sans-serif',redond:'Fredoka,system-ui,sans-serif',mono:'"JetBrains Mono",Consolas,monospace',pixel:'"Pixelify Sans",Consolas,monospace'};
+const PRE=[
+{n:'Violeta',e:'💜',ac:'#7c5cff',ac2:'#ff6fae',bgl:'#f6f4fb',bgd:'#14121f'},
+{n:'Chicle',e:'🎀',ac:'#ff4d9d',ac2:'#ff9ad5',bgl:'#fff0f7',bgd:'#1f1220',font:'redond'},
+{n:'Menta',e:'🍃',ac:'#10b981',ac2:'#38bdf8',bgl:'#effaf5',bgd:'#0f1d1a'},
+{n:'Océano',e:'🌊',ac:'#2563eb',ac2:'#06b6d4',bgl:'#eff6ff',bgd:'#0e1626'},
+{n:'Atardecer',e:'🌅',ac:'#f97316',ac2:'#ec4899',bgl:'#fff4ec',bgd:'#201410'},
+{n:'Hacker',e:'💻',ac:'#00ff88',ac2:'#00c8ff',bgl:'#000000',bgd:'#000000',mode:'dark',font:'mono',v:{'--card':'#0a110c','--bd':'#143d26','--code':'#0f2a1a','--tx':'#c8ffd9','--mu':'#5fae80'}}];
+const EX=['--card','--bd','--code','--tx','--mu'];
+const DEF={ac:'#7c5cff',ac2:'#ff6fae',bgl:'#f6f4fb',bgd:'#14121f',mode:'auto',font:'sys',r:20,title:'Comandos de Windows',emo:'⌨️',bg:'none',cf:false,v:{}};
+let T;try{T=Object.assign({},DEF,JSON.parse(localStorage.getItem(TK)))}catch(e){T=Object.assign({},DEF)}
+const saveT=()=>{try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}};
+const isDark=()=>T.mode==='dark'||(T.mode==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+function hx(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function applyT(){
+ const r=document.documentElement,s=r.style,d=isDark();
+ s.setProperty('--ac',T.ac);s.setProperty('--ac2',T.ac2);s.setProperty('--r',T.r+'px');s.setProperty('--ff',FONTS[T.font]||FONTS.sys);
+ if(T.mode==='auto')delete r.dataset.theme;else r.dataset.theme=T.mode;
+ EX.forEach(k=>s.removeProperty(k));if(d)Object.keys(T.v||{}).forEach(k=>s.setProperty(k,T.v[k]));
+ const b=document.body.style;
+ b.backgroundColor=d?T.bgd:T.bgl;
+ const ln='color-mix(in srgb,var(--ac) 12%,transparent)';
+ b.backgroundImage=T.bg==='dots'?'radial-gradient(color-mix(in srgb,var(--ac) 30%,transparent) 1.5px,transparent 1.5px)':T.bg==='grid'?`linear-gradient(${ln} 1px,transparent 1px),linear-gradient(90deg,${ln} 1px,transparent 1px)`:'none';
+ b.backgroundSize=T.bg==='dots'?'22px 22px':'28px 28px';
+ $('ht').textContent=(T.emo?T.emo+' ':'')+T.title;document.title=T.title;
+}
+function syncT(){$('t_ac').value=T.ac;$('t_ac2').value=T.ac2;$('t_mode').value=T.mode;$('t_font').value=T.font;$('t_bg').value=T.bg;$('t_r').value=T.r;$('t_emo').value=T.emo;$('t_title').value=T.title;$('t_cf').checked=T.cf}
+['t_ac','t_ac2','t_mode','t_font','t_bg','t_r','t_emo','t_title','t_cf'].forEach(id=>$(id).addEventListener('input',()=>{T.ac=$('t_ac').value;T.ac2=$('t_ac2').value;T.mode=$('t_mode').value;T.font=$('t_font').value;T.bg=$('t_bg').value;T.r=+$('t_r').value;T.emo=$('t_emo').value;T.title=$('t_title').value||'Comandos de Windows';T.cf=$('t_cf').checked;saveT();applyT()}));
+function boom(force){if(!force&&!T.cf)return;const E=['✨','💖','⭐','🎉','⌨️','🩷'];for(let i=0;i<26;i++){const e=document.createElement('span');e.className='cf';e.textContent=E[i%E.length];e.style.left=Math.random()*100+'vw';e.style.fontSize=14+Math.random()*16+'px';e.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+$('pre').innerHTML=PRE.map((p,i)=>`<button data-act="pre" data-i="${i}" style="border-left:6px solid ${p.ac}">${p.e} ${p.n}</button>`).join('');
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyT);
+applyT();
+render();
+</script>
+</body>
+</html>
